@@ -1,20 +1,34 @@
-baseURL = "http://matta.dev/"
-languageCode = "en-us"
-title = "quality at the speed of startup"
-theme = "accessible-minimalism"
-disableHugoGeneratorInject = true
-enableRobotsTXT = true
+baseURL = "https://matta.dev"
+title = "matta.dev"
+theme = "etch"
+languageCode = "en-US"
+enableInlineShortcodes = true
+pygmentsCodeFences = true
+pygmentsUseClasses = true
+
+[params]
+  description = "quality at startup speeds"
+  copyright = "Copyright © 2021 Enrique Matta-Rodriguez"
+  dark = "true"
+  highlight = true
 
 [menu]
   [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menu.main]]
     name = "Posts"
     url = "/posts/"
-    weight = 2
+    weight = 1
   [[menu.main]]
     name = "About"
     url = "/about/"
-    weight = 3
+    weight = 2
+
+
+[permalinks]
+  posts = "/:title/"
+
+[markup.goldmark.renderer]
+  # Allow HTML in Markdown
+  unsafe = true
+
+  [markup.tableOfContents]
+    ordered = true
