@@ -1,16 +1,62 @@
 baseURL = "http://matta.dev/"
 languageCode = "en-us"
-title = "quality at the speed of startup"
-theme = "accessible-minimalism"
-disableHugoGeneratorInject = true
-enableRobotsTXT = true
+title = "quality"
+copyright = "© Enrique Matta-Rodriguez 2021"
+paginate = 6
+theme = "minima"
 
-[menu]
-  [[menu.main]]
-    name = "Home"
-    url = "/"
-    weight = 1
-  [[menu.main]]
-    name = "Posts"
-    url = "/posts/"
-    weight = 2
+[author]
+name = "Enrique Matta-Rodriguez"
+slogon = "I do things that help enhance quality"
+description = "SDET specializing in Startups and New Organizations"
+
+[params]
+iam = "I am"
+timeformat = "Jan 02, 2006"
+switch = ["🌚", "🌝"]
+displayDate = true
+selectable = true
+globalFontFamily = 'Helvatica, sans-serif'
+
+[[params.social]]
+name = "github"  
+url = "https://github.com/ematta"
+svg = ""
+[[params.social]]
+name = "linkedin"
+url = "https://www.linkedin.com/in/enriquematta/"
+svg = ""
+[[params.social]]
+name = "twitter"
+url = "https://twitter.com/enriquem"
+svg = ""
+[[params.social]]
+name = "rss"
+url = "/index.xml"
+svg = ""
+
+[[menu.main]]
+name = "Home"
+url = "/"
+weight = 1
+[[menu.main]]
+name = "Categories"
+url = "/categories"
+weight = 2
+[[menu.main]]
+name = "Series"
+url = "/series"
+weight = 3
+[[menu.main]]
+name = "About"
+url = "/about"
+weight = 4
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+series = "series"
+
+[markup.highlight]
+lineNos = true
+noClasses = false
