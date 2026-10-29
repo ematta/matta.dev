@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ ARG PUBLIC_SITE_URL=https://matta.dev
 ENV PUBLIC_SITE_URL=$PUBLIC_SITE_URL
 RUN npm run build
 
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build /app/.next/standalone ./
@@ -18,7 +18,7 @@ EXPOSE 3000
 USER node
 CMD ["node", "server.js"]
 
-FROM node:22-alpine AS signaling
+FROM node:26-alpine AS signaling
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules/ws ./node_modules/ws

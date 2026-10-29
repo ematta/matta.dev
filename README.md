@@ -8,4 +8,4 @@ Copy `.env.example` to `.env` and set the interview credentials. Run `docker com
 
 ## Development and tests
 
-Run `npm ci`, `npm run dev`, and `npm run test:unit`. Talk signaling runs separately: `node signaling/server.mjs`; forward `/talk/ws` to port 3001 with a WebSocket-capable reverse proxy, or use Docker Compose. Existing CV component tests run with `npm run test:run`.
+Use Node.js 26 or later. Run `npm ci`, `npm run dev`, and `npm run test:unit`. Talk signaling runs separately: `node signaling/server.mjs`; forward `/talk/ws` to port 3001 with a WebSocket-capable reverse proxy, or use Docker Compose. Existing CV component tests run with `npm run test:run`.
