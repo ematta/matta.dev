@@ -56,6 +56,24 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("identifies hands-on frontend and backend experience in the relevant roles", () => {
+    const manager = resume.work?.find(
+      (entry) =>
+        entry.name === "Shutterstock" &&
+        entry.position === "Manager, Software Development",
+    );
+    const developer = resume.work?.find(
+      (entry) =>
+        entry.name === "Rackspace" &&
+        entry.position === "Software Developer II",
+    );
+
+    expect(manager?.highlights?.join(" ")).toMatch(/React\/Next\.js/);
+    expect(manager?.highlights?.join(" ")).toContain("Python backend");
+    expect(developer?.highlights?.join(" ")).toContain("ExtJS");
+    expect(developer?.highlights?.join(" ")).toContain("Python");
+  });
+
   it("retains the delivery baseline and annual savings in the summary", () => {
     expect(resume.basics.summary).toContain("40% to 85%");
     expect(resume.basics.summary).toContain("$100,000+");
