@@ -1,0 +1,154 @@
+<!doctype html>
+<!--
+  MindMap — Vanilla HTML5 Canvas brainstorming SPA
+
+  Structure:
+    #toolbar        — Fixed top bar: board selector, add idea button, zoom/pan controls
+    #boardPanel     — Slide-out sidebar listing all boards (toggled by "Boards" button)
+    #contextMenu    — Right-click menu for notes (add idea, connect, color, theme, delete)
+    #connectionMenu — Right-click menu for connection lines (delete)
+    #canvasMenu     — Right-click menu for empty canvas (add idea, theme, export, import, share)
+    #aboutModal     — Info modal (opened by clicking "MindMap" title)
+    #canvas         — Full-viewport <canvas> for all rendering
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MindMap</title>
+        <link rel="stylesheet" href="/mindmap/style.css" />
+    </head>
+    <body>
+        <!-- Toolbar: board switcher, add idea, app title, zoom/pan controls -->
+        <div id="toolbar">
+            <div class="toolbar-left">
+                <button id="boardsBtn" class="toolbar-section-btn">&#9776; Boards</button>
+                <!-- Displays the name of the currently active board -->
+                <span id="currentBoardName" class="board-name-display">My Board</span>
+                <span class="toolbar-separator"></span>
+                <!-- Creates a new note at a random position in the viewport -->
+                <button id="addNoteBtn">+ Add Idea</button>
+            </div>
+            <!-- Clicking the title opens the About modal -->
+            <span class="app-title">MindMap</span>
+            <!-- Zoom and pan controls for the canvas viewport -->
+            <span id="zoomControls" class="zoom-controls">
+                <button id="panLeftBtn" class="zoom-btn" title="Pan Left">&#x25C0;</button>
+                <button id="panUpBtn" class="zoom-btn" title="Pan Up">&#x25B2;</button>
+                <button id="panDownBtn" class="zoom-btn" title="Pan Down">&#x25BC;</button>
+                <button id="panRightBtn" class="zoom-btn" title="Pan Right">&#x25B6;</button>
+                <button id="zoomOutBtn" class="zoom-btn" title="Zoom Out">&#8722;</button>
+                <button id="resetZoomBtn" class="zoom-btn" title="Reset Zoom">&#x21BA;</button>
+                <button id="zoomInBtn" class="zoom-btn" title="Zoom In">+</button>
+                <!-- Shows current zoom percentage (e.g. "100%") -->
+                <span id="zoomLabel">100%</span>
+            </span>
+        </div>
+        <!-- Board panel: slide-out sidebar for managing multiple boards -->
+        <div id="boardPanel" class="board-panel">
+            <div class="board-panel-header">
+                <h3>Your Boards</h3>
+                <button id="closeBoardPanelBtn" class="close-btn">&times;</button>
+            </div>
+            <button id="newBoardBtn" class="new-board-btn">+ New Board</button>
+            <!-- Dynamically populated board list -->
+            <div id="boardList" class="board-list"></div>
+        </div>
+        <div id="boardPanelBackdrop" class="board-panel-backdrop"></div>
+        <!-- Note context menu: add, connect, color, theme, delete -->
+        <div id="contextMenu" class="context-menu">
+            <div class="context-menu-item" data-action="add-idea">
+                <span class="context-menu-icon">+</span> Add Idea
+            </div>
+            <div class="context-menu-separator"></div>
+            <div class="context-menu-item" data-action="connect">
+                <span class="context-menu-icon">&#x21AA;</span> Connect To...
+            </div>
+            <div class="context-menu-item has-submenu" data-action="color">
+                <span class="context-menu-icon">&#x25CF;</span> Change Color
+                <div class="context-submenu">
+                    <div class="context-color-option" data-color="0" style="background:#fff9b1;border:2px solid #e6d935"></div>
+                    <div class="context-color-option" data-color="1" style="background:#ffcccb;border:2px solid #e67373"></div>
+                    <div class="context-color-option" data-color="2" style="background:#b3e6b3;border:2px solid #5cb85c"></div>
+                    <div class="context-color-option" data-color="3" style="background:#b3d9ff;border:2px solid #5ba3e6"></div>
+                    <div class="context-color-option" data-color="4" style="background:#e6ccff;border:2px solid #a366d9"></div>
+                    <div class="context-color-option" data-color="5" style="background:#ffe0b3;border:2px solid #e6a34d"></div>
+                </div>
+            </div>
+            <div class="context-menu-item has-submenu" data-action="shape">
+                <span class="context-menu-icon">&#x25A0;</span> Shape
+                <div class="context-submenu context-shape-submenu">
+                    <div class="context-shape-option" data-shape="rectangle">&#x25A0; Rectangle</div>
+                    <div class="context-shape-option" data-shape="circle">&#x25CF; Circle</div>
+                    <div class="context-shape-option" data-shape="pentagon">&#x2B1F; Pentagon</div>
+                    <div class="context-shape-option" data-shape="star">&#x2605; Star</div>
+                </div>
+            </div>
+            <div class="context-menu-item has-submenu" data-action="theme">
+                <span class="context-menu-icon">&#x263E;</span> Theme
+                <div class="context-submenu context-theme-submenu">
+                    <div class="context-theme-option" data-theme="system">&#x1F5A5; System</div>
+                    <div class="context-theme-option" data-theme="light">&#x2600; Light</div>
+                    <div class="context-theme-option" data-theme="dark">&#x263E; Dark</div>
+                </div>
+            </div>
+            <div class="context-menu-separator"></div>
+            <div class="context-menu-item danger" data-action="delete">
+                <span class="context-menu-icon">&#x2715;</span> Delete Idea
+            </div>
+        </div>
+        <!-- Connection context menu: delete a connection arrow -->
+        <div id="connectionMenu" class="context-menu">
+            <div class="context-menu-item" data-action="edit-label">
+                <span class="context-menu-icon">&#9998;</span> Edit Label
+            </div>
+            <div class="context-menu-separator"></div>
+            <div class="context-menu-item danger" data-action="delete-connection">
+                <span class="context-menu-icon">&#x2715;</span> Delete Connection
+            </div>
+        </div>
+        <!-- Canvas context menu: add idea, theme, export/import, share link -->
+        <div id="canvasMenu" class="context-menu">
+            <div class="context-menu-item" data-action="add-idea">
+                <span class="context-menu-icon">+</span> Add Idea
+            </div>
+            <div class="context-menu-separator"></div>
+            <div class="context-menu-item has-submenu" data-action="theme">
+                <span class="context-menu-icon">&#x263E;</span> Theme
+                <div class="context-submenu context-theme-submenu">
+                    <div class="context-theme-option" data-theme="system">&#x1F5A5; System</div>
+                    <div class="context-theme-option" data-theme="light">&#x2600; Light</div>
+                    <div class="context-theme-option" data-theme="dark">&#x263E; Dark</div>
+                </div>
+            </div>
+            <div class="context-menu-separator"></div>
+            <div class="context-menu-item" data-action="export">
+                <span class="context-menu-icon">&#x2913;</span> Export State
+            </div>
+            <div class="context-menu-item" data-action="import">
+                <span class="context-menu-icon">&#x2912;</span> Import State
+            </div>
+            <div class="context-menu-separator"></div>
+            <div class="context-menu-item" data-action="share">
+                <span class="context-menu-icon">&#x2197;</span> Share Link
+            </div>
+        </div>
+        <!-- About modal: shown when clicking the "MindMap" title -->
+        <div id="aboutModalBackdrop" class="about-modal-backdrop"></div>
+        <div id="aboutModal" class="about-modal">
+            <div class="about-modal-header">
+                <h2>About MindMap</h2>
+                <button id="closeAboutModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="about-modal-body">
+                <p>MindMap is a lightweight, client-side brainstorming tool. Create boards, add ideas as draggable cards, and connect them to visualize your thoughts.</p>
+                <p>Everything runs locally in your browser. No data is sent to or stored on any server — your boards, notes, and connections are saved only in your browser's local storage.</p>
+            </div>
+        </div>
+        <!-- Hidden file input for JSON import -->
+        <input type="file" id="importInput" accept=".json" style="display:none" />
+        <!-- Main rendering surface: all notes, connections, and grid are drawn here -->
+        <canvas id="canvas"></canvas>
+        <script src="/mindmap/app.js"></script>
+    </body>
+</html>

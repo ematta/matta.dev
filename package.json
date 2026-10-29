@@ -1,0 +1,40 @@
+{
+  "name": "matta-dev",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check",
+    "format": "biome format --write",
+    "validate": "resume validate -r src/data/resume.json",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "markdown-to-pdf": "node scripts/markdown-to-pdf.mjs",
+    "test:unit": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@react-pdf/renderer": "^4.5.1",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.0.2",
+    "babel-plugin-react-compiler": "1.0.0",
+    "jsdom": "^29.1.1",
+    "resume-cli": "^3.7.1",
+    "typescript": "^5",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.1.9"
+  }
+}

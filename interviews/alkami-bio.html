@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alkami — Interview Brief | Manager, Software Engineering (MANTL)</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --bg: #ffffff;
+    --soft: #f8fafc;
+    --accent: #00857c; /* Alkami brand teal */
+    --accent-dark: #0b1f3a; /* deep navy */
+    --warn: #b45309;
+    --good: #15803d;
+    --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--soft);
+    margin: 0;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 44px 80px;
+    background: var(--bg);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  header.cover {
+    border-top: 6px solid var(--accent);
+    padding-top: 22px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: 30px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+    color: var(--accent-dark);
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meta-row span strong { color: var(--ink); font-weight: 600; }
+  h2 {
+    font-size: 19px;
+    margin: 38px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent-dark);
+    letter-spacing: -0.005em;
+  }
+  h3 {
+    font-size: 15px;
+    margin: 22px 0 6px;
+    color: var(--accent-dark);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  li::marker { color: var(--accent); }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0, 133, 124, 0.25); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  table.snapshot {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 8px;
+    font-size: 14px;
+  }
+  table.snapshot td {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.snapshot td.k {
+    background: var(--soft);
+    font-weight: 600;
+    color: var(--accent-dark);
+    width: 28%;
+  }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--soft);
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout.good { border-left-color: var(--good); }
+  .callout.danger { border-left-color: var(--danger); }
+  .callout .t { font-weight: 700; display: block; margin-bottom: 2px; color: var(--accent-dark); }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 12px 0;
+  }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } .page { padding: 24px; } }
+
+  .pill {
+    display: inline-block;
+    background: rgba(0, 133, 124, 0.08);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 4px 4px 0;
+  }
+
+  .fit-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 8px 14px;
+    align-items: start;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .fit-row:last-child { border-bottom: 0; }
+  .fit-label { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .fit-strong { color: var(--good); }
+  .fit-ok { color: var(--warn); }
+  .fit-gap { color: var(--danger); }
+
+  .pillar {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    background: #fff;
+  }
+  .pillar h3 { margin-top: 0; }
+  .pillar .n {
+    display: inline-block;
+    width: 22px; height: 22px;
+    line-height: 22px;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer ul { padding-left: 16px; }
+
+  .qa dt {
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-top: 10px;
+  }
+  .qa dd { margin: 2px 0 0 0; color: var(--ink); }
+
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 26px; position: relative; margin-bottom: 6px; }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4px;
+    width: 16px; height: 16px;
+    border: 2px solid var(--accent);
+    border-radius: 3px;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .page { box-shadow: none; max-width: none; padding: 0; }
+    a { border-bottom: 0; color: var(--ink); }
+    h2 { page-break-after: avoid; }
+    .pillar, .callout, table.snapshot { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <p class="eyebrow">Interview Brief · Company Research</p>
+    <h1>Alkami Technology</h1>
+    <p class="subtitle">Manager, Software Engineering — MANTL Activations · JR-000708</p>
+    <div class="meta-row">
+      <span><strong>Candidate:</strong> Enrique Matta-Rodriguez</span>
+      <span><strong>Location:</strong> San Antonio, TX (Remote, US)</span>
+      <span><strong>Role type:</strong> Player-coach · #LI-REMOTE</span>
+      <span><strong>Prepared:</strong> July 2026</span>
+    </div>
+  </header>
+
+  <h2>At a glance</h2>
+  <table class="snapshot">
+    <tr><td class="k">Legal name</td><td>Alkami Technology, Inc. (NASDAQ: <strong>ALKT</strong>)</td></tr>
+    <tr><td class="k">What they do</td><td>Cloud-native digital banking (Sales &amp; Service) platform for regional &amp; community banks and credit unions — onboarding &amp; account opening, digital banking, data-driven marketing, and payments fraud protection in one platform.</td></tr>
+    <tr><td class="k">HQ</td><td>5601 Granite Parkway, Ste. 120, Plano, TX 75024. Role is US-remote.</td></tr>
+    <tr><td class="k">Founded</td><td>2009</td></tr>
+    <tr><td class="k">CEO</td><td>Alex Shootman (CFO: Bryan Hill)</td></tr>
+    <tr><td class="k">Scale</td><td><strong>272 client FIs</strong> (2024; up from 236 in 2023) · <strong>22.4M live registered users</strong> · ARR <strong>$356M</strong> (+22%). A new FI goes live roughly every 2 weeks.</td></tr>
+    <tr><td class="k">Funding</td><td>Public via SPAC (2021). <strong>MANTL acquired Feb 2025 — $400M enterprise value</strong> (~$380M cash + ~$13M RSUs to continuing MANTL employees); closed on/before Mar 31, 2025.</td></tr>
+    <tr><td class="k">Financials</td><td>FY2024 revenue <strong>$333.8M</strong> (+26%); first full year of positive Adj. EBITDA ($26.9M). FY2025 revenue <strong>$443.6M</strong> (+32.9%). 45% revenue CAGR 2019–2024.</td></tr>
+    <tr><td class="k">Compliance</td><td><strong>SOC 2</strong> · <strong>Nacha Preferred Partner</strong> (Positive Pay/ACH) · PCI-adjacent payments &amp; ACH flows.</td></tr>
+    <tr><td class="k">Culture signals</td><td>Remote-first (#LI-REMOTE, "most positions can be remote in the US"), unlimited PTO, 401(k) match. Alkami Co:lab annual conference, FIsionaries podcast (Jim Marous), Women in Banking, Alkami Foundry (developer/partner ecosystem).</td></tr>
+  </table>
+
+  <h2>What Alkami actually does</h2>
+  <p>
+    Alkami sells a <strong>Digital Sales &amp; Service Platform</strong> to regional and community banks and credit unions — the ~2,500 FIs below the megabank tier (>$450B in assets). The core thesis is <strong>"Anticipatory Banking"</strong>: the same arc that transformed music, search, and retail — <em>digitize → optimize → anticipate</em> — is now hitting banking. The platform's job is to move an FI from digital basics to data-driven, proactive experiences that predict what an account holder needs next.
+  </p>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">
+    The macro story behind it: <strong>$84T generational wealth transfer</strong> is underway, and digitally-mature FIs measurably outperform peers — FI Navigator data shows 11% higher core deposit growth, 19% higher revenue growth, and 25% higher loan growth at FIs on modern platforms. Alkami prices per registered user, so growth in users compounds directly into ARR.
+  </p>
+
+  <h2>Product pillars</h2>
+
+  <div class="pillar">
+    <h3>MANTL — Onboarding &amp; Account Opening <span class="pill">the team you'd join</span></h3>
+    <p><strong>What it does:</strong> The premier account-opening &amp; onboarding product in banking — multi-tenant, core-agnostic, one platform across branch, call center, and digital. Acquired Feb 2025 for $400M. Expected to add ~$30M revenue in 2025 and reach ~$60M ARR by year-end.</p>
+    <p><strong>Performance claims:</strong> retail accounts opened in <strong>5 min</strong>, business accounts in <strong>10 min</strong>; 85% of account-opening applications automated; <strong>$31B in deposits raised</strong>; 350,000+ employee hours saved; 20× faster business account opening vs. industry. Co-founder: Nathaniel Harley.</p>
+    <p><span class="pill">Outcome</span> Merchants Bank raised <strong>$680M in deposits (2024)</strong>; Guardian Credit Union <strong>tripled application volume</strong>; Financial Plus Credit Union streamlined in-branch onboarding.</p>
+  </div>
+
+  <div class="pillar">
+    <h3>Digital Banking</h3>
+    <p><strong>What it does:</strong> Retail + business banking in one experience — the engagement layer that MANTL feeds and Data &amp; Marketing activates. <strong>#1 digital banking provider among credit unions</strong> (FI Navigator) and the fastest-growing mobile banking provider. Tearsheet <strong>Best Banking App 2024</strong>.</p>
+    <p><strong>Model:</strong> bundle-based pricing (choose 10 features = savings) and APIs/SDKs for developer extensibility ("Developer-tested").</p>
+  </div>
+
+  <div class="pillar">
+    <h3>Data &amp; Marketing</h3>
+    <p><strong>What it does:</strong> Turns transaction data into deposits, loans, and loyalty. 50,000+ behavioral data tags power proactive campaigns — <strong>~3× faster product adoption</strong> with data-activated outreach. Three tiers: Data Insights ($23K/yr), Predictive AI ($47K/yr), Full Funnel Marketing ($77K/yr).</p>
+    <p><strong>Capabilities:</strong> spot deposit prospects (external accounts), predict lending needs (auto loans), expand commercial relationships, capture interchange revenue (card share).</p>
+    <p><span class="pill">Outcome</span> Midwest FI ($3.2B) → 1,828 CDs opened (6 mo) &amp; $3.2M auto loans (4 mo); East Coast bank ($1.7B) → $46M business loans (12 mo); Midwest bank ($36B) → 331 credit cards (1 mo).</p>
+  </div>
+
+  <div class="pillar">
+    <h3>Positive Pay &amp; ACH Reporting</h3>
+    <p><strong>What it does:</strong> Fraud defense for commercial accounts — <strong>Nacha Preferred Partner</strong>, digital-banking-agnostic (works with any digital banking product and any core). <strong>$3.55B in check transactions stopped/returned</strong>; $734B+ in ACH transactions monitored.</p>
+    <p>Check Positive Pay (standard, payee, reverse, teller validation), ACH Positive Pay (debits/credits, origination protection), and Reporting (account reconciliation, ACH returns/NOCs, EDI translation). Context: 79% of orgs were targeted by payments fraud in 2024 (AFP survey).</p>
+  </div>
+
+  <div class="pillar">
+    <h3>Partner Integrations</h3>
+    <p><strong>What it does:</strong> A curated, pre-integrated fintech marketplace in two tiers — <strong>Alliance Partners</strong> (deep integrations, collaborative GTM) and <strong>Elements Partners</strong> (agile, quick-deploy). Categories: Customer Service, Money Movement, Security &amp; Fraud, Financial Wellness, Business &amp; Commercial Banking, Marketing &amp; Analytics, Card Experience.</p>
+    <p>Notable Alliance Partners (~30): Plaid, Jack Henry, Glia, Greenlight, SavvyMoney, Paymentus, BioCatch, Appgate, Intuit, Yodlee, Velera, Alacriti, Autobooks, Eltropy, and more.</p>
+  </div>
+
+  <h2>Market &amp; competitive landscape</h2>
+  <p>
+    Regional and community banking is mid-migration from legacy on-prem cores to cloud-native digital platforms. Alkami's bet is that the winners own the <em>full</em> sales-and-service surface — onboarding through engagement through data — rather than stitching together point tools. The MANTL acquisition was explicitly framed as solidifying Alkami as "the de facto digital sales and service platform."
+  </p>
+  <div class="grid2">
+    <div class="pillar">
+      <h3>Competitors</h3>
+      <ul>
+        <li><strong>Q2</strong> — public incumbent in CU/community-bank digital banking.</li>
+        <li><strong>Jack Henry</strong> (Banno) — core provider with a digital layer.</li>
+        <li><strong>Fiserv</strong> &amp; <strong>FIS</strong> — megabank-tier core + digital suites.</li>
+        <li><strong>NCR / Digital Insight</strong> — legacy digital banking.</li>
+        <li>Point solutions: standalone onboarding, marketing, and fraud vendors.</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <h3>Alkami's wedge</h3>
+      <ul>
+        <li><strong>Cloud-native, purpose-built</strong> — not a legacy core bolt-on.</li>
+        <li><strong>Anticipatory Banking</strong> data moat — 50k+ behavioral tags driving revenue, not just UX.</li>
+        <li><strong>MANTL</strong> = category-defining onboarding, now under one roof.</li>
+        <li>Largest CU footprint; fastest-growing mobile provider.</li>
+        <li>Per-registered-user pricing aligns Alkami's revenue with FI growth.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The role: Manager, Software Engineering — MANTL Activations</h2>
+  <p>
+    This is a <strong>player-coach / hybrid</strong> engineering management role on the <strong>MANTL Activations</strong> team — explicitly <em>not</em> a pure people manager. The JD's framing: <strong>"lead through the work."</strong> Salary <strong>$180k–$210k</strong>, New York base, <strong>#LI-REMOTE</strong> (remote-first, US). No sponsorship. Requisition JR-000708.
+  </p>
+  <div class="callout">
+    <span class="t">Activations team mission</span>
+    Help new MANTL clients get to production through high-quality product workflows, <strong>core-provider integrations</strong> (e.g., Fiserv, Jack Henry, FIS), and <strong>third-party service integrations</strong> (check ordering, ACH transfers). The work "sits close to the customer and the bank experience" — it's the connective tissue between MANTL's onboarding product and the FI's existing systems.
+  </div>
+
+  <h3>What you'll do</h3>
+  <ul>
+    <li>Lead the Activations engineering team: integrations with client core-provider APIs and third-party services (check ordering, ACH transfers), plus workflows tied to digital account opening.</li>
+    <li>Align team priorities, processes, and decisions with org goals; set the direction for roadmap and delivery.</li>
+    <li>Coach, develop, and support engineers — feedback, performance management, and technical guidance.</li>
+    <li>Design, guide, and review systems; contribute production-grade code for ambiguous problems.</li>
+    <li>Code review &amp; technical design review — quality, maintainability, testability, efficiency, scalability.</li>
+    <li>Partner with Product Management: translate complex requirements into practical, sequenced technical plans.</li>
+    <li>Monitor quality, reliability, and platform health.</li>
+    <li>Build an autonomous, product-minded engineering environment.</li>
+  </ul>
+
+  <h3>The stack</h3>
+  <p>
+    <span class="pill">TypeScript</span><span class="pill">Node.js</span><span class="pill">Python</span><span class="pill">API development</span><span class="pill">Event-driven systems</span><span class="pill">PostgreSQL</span><span class="pill">REST</span><span class="pill">Microservices</span>
+  </p>
+
+  <h3>Requirements</h3>
+  <ul>
+    <li><strong>8+ years</strong> software engineering with a strong hands-on foundation.</li>
+    <li><strong>2+ years</strong> in technology leadership — building and leading teams.</li>
+    <li>Strong modern engineering across the stack above; strong system design &amp; architecture; communicate tradeoffs and guide through ambiguity.</li>
+    <li>Clean, documented, tested code; careful about error handling, logging, and edge cases.</li>
+    <li>Comfort in an evolving environment — calm, adaptable, execution-focused.</li>
+  </ul>
+
+  <div class="callout good">
+    <span class="t">About You (verbatim themes from the JD)</span>
+    Lead through the work — both a technical and a people leader. Break complex product asks into elegant, maintainable solutions. Advocate for architecture and weigh tradeoffs. Mentor teammates and raise the quality bar.
+  </div>
+
+  <h2>Requirements vs. your CV — fit analysis</h2>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strongest match</div>
+    <div><strong>"Lead through the work" — player-coach, not a pure people manager.</strong> Your resume literally says <em>"working manager spending ~50% time in direct technical contribution"</em> — feature dev, API architecture, MCP server dev, CI/CD ownership, code reviews. This is the exact shape the JD describes.</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strongest match</div>
+    <div><strong>Exact stack match.</strong> JD asks for TypeScript, Node.js, Python, API development, PostgreSQL. Your Production Engineering skills list <em>all five verbatim</em> (plus GraphQL, REST API design, MCP server dev, microservices, Flask, SQLAlchemy).</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strong match</div>
+    <div><strong>8+ years engineering · 2+ years tech leadership.</strong> 14+ years progressive engineering experience; Manager, Software Development at Shutterstock since 2024 leading a team of 10 (4 FTE + 6 contractors, onshore/offshore). Team-leadership thread runs throughout the career arc.</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strong match</div>
+    <div><strong>Core-provider / third-party service integrations.</strong> Architected an <strong>MCP server as a shim in front of the Shutterstock Contributor API</strong> (integration surface for AI consumers). Built integration points for <strong>Recurly &amp; Heroku</strong> via Ansible/Terraform at Elastic. Delivered a <strong>PCI-compliant Python/Flask/SQLAlchemy service</strong> at Rackspace. Integration-heavy work is a through-line.</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strong match</div>
+    <div><strong>Code review + coaching + product partnership.</strong> Owns 1:1s, performance reviews, career development, QA policy. Runs weekly roadmap sessions with Product and cross-functional stakeholders. The JD's "partner with Product Management" and "coach engineers" are both explicit, lived responsibilities.</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strong match</div>
+    <div><strong>"Evolving environment — calm, adaptable, execution-focused."</strong> Guided the org through <strong>two company-wide restructurings</strong>, preserving team continuity, stability, and morale. Hit 100% OKR targets, 99% availability SLO, sub-15-min CI SLA through both.</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-strong">Strong match</div>
+    <div><strong>Error handling, logging, edge cases, quality bar.</strong> Career arc is QA → SDET → SET → Manager. Deep test-automation foundations (Playwright, Cypress, Selenium, Jest, pytest, Gatling); owns CI reliability and QA policy. The JD's emphasis on careful, tested, maintainable code maps directly to your roots.</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-ok">Good proxy</div>
+    <div><strong>Regulated / compliance-sensitive environment.</strong> No direct fintech on the CV, but strong adjacent evidence: <strong>SOC2</strong> at Grid.ai (vulnerability scanning, change management, file integrity) and <strong>PCI</strong> at Rackspace (rebuilt an out-of-compliance Rails 2.0 service). Both translate to banking's compliance posture — frame as "compliance fluency, ready to map it to banking/fintech."</div>
+  </div>
+
+  <div class="fit-row">
+    <div class="fit-label fit-gap">Gaps to get in front of</div>
+    <div>
+      <strong>No direct fintech/banking domain experience.</strong> The JD weights engineering &gt; domain, and your PCI/SOC2 + payments-adjacent (Recurly) work is the bridge. Come with sharp questions about the core-provider landscape.<br>
+      <strong>Core banking systems (Fiserv/Jack Henry/FIS) not named on CV.</strong> But deep general API-architecture &amp; integration depth — the adapter/integration pattern is the same skill, different vendor.<br>
+      <strong>Event-driven systems</strong> not explicitly named on the resume (Node.js work implies it). Easy to speak to from microservices &amp; API architecture experience.
+    </div>
+  </div>
+
+  <div class="callout good">
+    <span class="t">Bottom line</span>
+    This is a tight fit. The JD's two most distinctive signals — <em>player-coach who leads through the work</em> and <em>the exact TypeScript/Node/Python/Postgres stack</em> — are both precise matches. The gaps are domain knowledge, not skill, and the JD explicitly prioritizes engineering over banking experience. Lead with the player-coach framing and the stack; don't bury them.
+  </div>
+
+  <h2>What success looks like (per the JD — 6–12 months)</h2>
+  <ol>
+    <li>New MANTL clients reach production faster through standardized, reliable core-provider and third-party integrations.</li>
+    <li>The Activations team operates autonomously — engineers own quality, ambiguity, and delivery end-to-end.</li>
+    <li>Integration patterns (per core, per service) are well-architected, tested, and documented — reusable across clients.</li>
+    <li>Product partnership is tight: complex bank requirements translate cleanly into sequenced technical plans.</li>
+  </ol>
+
+  <h2>Questions to ask them</h2>
+  <div class="grid2">
+    <div>
+      <h3>The role &amp; team</h3>
+      <ul>
+        <li>How big is the Activations team today, and what's the composition (FTE vs. contractor, seniority)?</li>
+        <li>How is Activations structured post-MANTL acquisition — is it still a distinct MANTL team or integrated into Alkami eng?</li>
+        <li>What does the player-coach split look like in practice here — how much code vs. leadership?</li>
+        <li>What's the headline metric leadership judges Activations against in year one?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>MANTL integration</h3>
+      <ul>
+        <li>How integrated is MANTL into the Alkami platform today vs. still operating standalone?</li>
+        <li>What does the MANTL ↔ Alkami platform integration roadmap look like over the next 12 months?</li>
+        <li>What technical debt came with the acquisition that Activations owns?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Core providers &amp; integrations</h3>
+      <ul>
+        <li>Which cores do you integrate with most (Fiserv, Jack Henry, FIS)?</li>
+        <li>What's the integration pattern — an adapter per core, or a shared abstraction layer?</li>
+        <li>How do you handle core-provider API unreliability &amp; version drift?</li>
+        <li>Where do third-party services (check ordering, ACH) sit relative to the core integrations?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Engineering culture</h3>
+      <ul>
+        <li>How is technical leadership distributed across the eng org?</li>
+        <li>What does the leveling &amp; promotion path look like for engineers and EMs?</li>
+        <li>How does code review &amp; design review work today — what would you want me to change?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Delivery &amp; product</h3>
+      <ul>
+        <li>How does Activations partner with Product Management on sequencing client work?</li>
+        <li>How are client-specific integration needs balanced against platform-level priorities?</li>
+        <li>What does "done" look like for an activation — what's the handoff to the client?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Remote &amp; growth</h3>
+      <ul>
+        <li>How does remote-first actually work day-to-day — async norms, core hours, on-call?</li>
+        <li>What's the headcount plan for Activations beyond this role?</li>
+        <li>What does the 12–18 month vision look like for the team?</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What they'll likely ask you (prep map)</h2>
+  <dl class="qa">
+    <dt>"Tell me about leading a team as a player-coach."</dt>
+    <dd>50% technical contribution at Shutterstock: MCP server dev, feature development, API architecture, CI/CD ownership, code reviews — alongside managing 10 (4 FTE + 6 contractors, onshore/offshore). Stress that you intentionally stay close to the code to set the bar yourself.</dd>
+
+    <dt>"Walk me through designing an integration-heavy system."</dt>
+    <dd>The MCP server shim in front of the Contributor API (exposing internal platform capabilities to AI consumers through a controlled integration surface). The PCI-compliant Python/Flask/SQLAlchemy service at Rackspace. Recurly/Heroku integration points via Ansible/Terraform at Elastic. Talk about contract surfaces, error handling, and versioning.</dd>
+
+    <dt>"How do you handle ambiguity in requirements?"</dt>
+    <dd>Led the REST → GraphQL migration of the Shutterstock Contributor platform. Guided the org through two company-wide restructurings. Shape Up + Agile + Kanban fluency — pick the process that fits the problem. Break complex asks into elegant, sequenced, maintainable pieces.</dd>
+
+    <dt>"How do you coach engineers and raise the quality bar?"</dt>
+    <dd>1:1s, performance reviews, career development, QA policy ownership. Migrated 120 Puppeteer → Playwright tests (50%+ pipeline-failure reduction). Established QAOps/DevTestOps culture with developer coaching at Grid.ai. Career arc is literally QA → SDET → SET → Manager.</dd>
+
+    <dt>"Tell me about a time you worked with a third-party API that was unreliable or underspecified."</dt>
+    <dd>Have a STAR story ready — Recurly or Heroku integrations at Elastic, or the MCP shim. Focus on how you built defensive boundaries, logging, and fallbacks.</dd>
+
+    <dt>"How do you handle regulated environments?"</dt>
+    <dd>SOC2 at Grid.ai (vulnerability scanning, change management, file integrity with the People Team). PCI at Rackspace (rebuilt an out-of-compliance Rails 2.0 service in Python/Flask). Translate the framework: banking adds its own regulatory layer — same disciplines (least-privilege, audited access, change management) applied to a different domain.</dd>
+
+    <dt>"Why Alkami / why fintech?"</dt>
+    <dd>Anticipatory Banking is a compelling thesis — the digitize → optimize → anticipate arc is proven in other industries. MANTL is category-defining onboarding. Regulated-environment experience (PCI/SOC2) maps naturally to banking. And the player-coach role at a scaling public fintech is exactly the shape of role I'm looking for.</dd>
+  </dl>
+
+  <h2>Pre-interview checklist</h2>
+  <ul class="checklist">
+    <li>Re-read the JD aloud the night before — note which of the 8 "What You'll Do" bullets you steer every answer toward.</li>
+    <li>One tight STAR story per theme: player-coach leadership, integration design, coaching/quality, ambiguity, regulated env, third-party API reliability.</li>
+    <li>Prepare your numbers: 14+ yrs, 10 reports, 50% hands-on, 99% SLO, sub-15-min CI, 120 tests migrated, 50% failure reduction, 20% MTTR improvement.</li>
+    <li>Skim the Alkami Q4 2024 earnings release and the MANTL acquisition announcement (Feb 27, 2025) — know the financials and the acquisition rationale cold.</li>
+    <li>Know 2–3 MANTL case studies (Merchants Bank $680M deposits; Guardian CU tripled apps; Financial Plus CU in-branch).</li>
+    <li>Have a 90-day plan ready: learn the Activations integration patterns &amp; core-provider landscape → own the code-review/design-review bar → sequence the roadmap with Product → ship one integration end-to-end.</li>
+    <li>Have a thoughtful close ready: "What would have to be true 12 months from now for you to say this hire was obviously right?"</li>
+  </ul>
+
+  <footer>
+    <strong>Sources</strong>
+    <ul>
+      <li>alkami.com — homepage, <em>anticipatory-banking</em>, <em>mantl-onboarding-account-opening</em>, <em>digital-banking-solutions</em>, <em>data-marketing-solutions</em>, <em>positive-pay-ach-reporting</em>, <em>partner-integrations</em>, <em>resource-library</em></li>
+      <li>eFinancialCareers — full job description: Manager, Software Engineering (MANTL), JR-000708</li>
+      <li>investors.alkami.com — Q4 2024 earnings release; MANTL acquisition announcement (Feb 27, 2025)</li>
+      <li>stockanalysis.com — ALKT financials (FY2024 &amp; FY2025 reported)</li>
+      <li>SEC filings — 10-K &amp; 8-K (MANTL definitive agreement)</li>
+    </ul>
+    <p style="margin-top:10px;">Prepared from public sources and Enrique's CV (<code>src/data/resume.json</code>). Verify exact team composition, reporting structure, and current MANTL integration status with the recruiter before the interview.</p>
+  </footer>
+
+</div>
+</body>
+</html>

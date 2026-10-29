@@ -1,0 +1,222 @@
+{
+  "basics": {
+    "name": "Enrique Matta-Rodriguez",
+    "label": "Software Engineering Manager",
+    "image": "",
+    "email": "enrique.j.matta@gmail.com",
+    "phone": "+1 210-570-6667",
+    "url": "https://matta.dev",
+    "summary": "Engineering manager with 15+ years in software and experience leading distributed teams of up to 10 engineers. Develops engineers through coaching and career planning, partners with product on delivery, and brings production software and cloud infrastructure expertise. Raised on-time delivery from 40% to 85% and cut infrastructure costs by 50% ($100,000+ annually). Holds an MBA.",
+    "location": {
+      "city": "San Antonio",
+      "countryCode": "US",
+      "region": "Texas"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "ematta",
+        "url": "https://github.com/ematta"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "enriquematta",
+        "url": "https://linkedin.com/in/enriquematta"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Shutterstock",
+      "position": "Manager, Software Development",
+      "startDate": "2024-04",
+      "highlights": [
+        "Lead up to 10 distributed engineers across senior and mid-level roles as a player-coach, contributing hands-on development and code reviews across contributor upload, submission, and review workflows.",
+        "Guide delivery for event-driven contributor applications that ingest millions of image and video assets daily, enriching metadata and validating submissions across upload, submission, and review workflows.",
+        "Replaced Kanban with Scrum and two-week sprints, moving feature delivery from uncertain timelines to a predictable sprint cadence.",
+        "Partner with product and cross-functional stakeholders on strategy and weekly roadmap planning; raised on-time delivery from 40% to 85% and cut median feature lead time by approximately 2 days.",
+        "Cut infrastructure costs by 50% ($100,000+ annually) by retiring unused projects and migrating workloads to AWS Lambda.",
+        "Helped 2 of 3 underperforming engineers improve performance through coaching; brought new employees and contractors to productivity in 45 days.",
+        "Unified Contributor and Review Apps into one team through two restructurings; cross-trained 6 engineers and documented 43 critical systems to reduce reliance on individuals.",
+        "Enabled multiple daily production releases through automated testing and a 15-minute CI pipeline SLA; established an on-call rotation and shared service ownership.",
+        "Delivered client-side facial detection and Release Form Similarity to improve submission quality; migrated core contributor APIs from REST to GraphQL.",
+        "Architected and delivered a Model Context Protocol (MCP) server connecting internal AI tools to contributor upload and submission workflows.",
+        "Implemented OpenAI Codex for faster coding and code reviews, and teach team members AI-assisted development practices including agentic coding."
+      ],
+      "location": "Remote"
+    },
+    {
+      "name": "Shutterstock",
+      "position": "Software Engineer in Test III",
+      "startDate": "2022-07",
+      "endDate": "2024-04",
+      "highlights": [
+        "Led and developed a 4-person QA team, increasing automated test coverage by 30% and reducing production defects by approximately 80%.",
+        "Migrated 120 Puppeteer tests to Playwright, cutting pipeline failures by over 50%.",
+        "Moved the team from Kanban to sprint-based delivery, cutting cycle time by 75%."
+      ],
+      "location": "Remote"
+    },
+    {
+      "name": "Grid.ai",
+      "position": "Senior Software Engineer in Test",
+      "startDate": "2021-11",
+      "endDate": "2022-06",
+      "highlights": [
+        "Managed 2 contractors and coached developers and technical leads on quality engineering practices to support daily releases.",
+        "Enabled daily releases through GitHub Actions and post-release acceptance tests, reducing mean time to recovery by 20%.",
+        "Built a Cypress end-to-end framework for 25 critical user flows, reducing regression defects by approximately 70%."
+      ],
+      "location": "Remote"
+    },
+    {
+      "name": "Knock",
+      "position": "Senior Software Engineer in Test",
+      "startDate": "2020-09",
+      "endDate": "2021-11",
+      "highlights": [
+        "Established on-call rotations with Datadog and PagerDuty, standardized root cause analysis, and coached engineers on testing practices.",
+        "Built Playwright and Detox end-to-end frameworks for web and React Native applications, covering Android and iOS."
+      ],
+      "location": "Remote"
+    },
+    {
+      "name": "Elastic",
+      "position": "Cloud QA Engineer",
+      "startDate": "2017-12",
+      "endDate": "2020-05",
+      "highlights": [
+        "Delivered Node.js, Python, and Scala test frameworks for billing microservices on AWS and GCP, integrated with Jenkins and Elasticsearch/Kibana."
+      ],
+      "location": "Remote"
+    },
+    {
+      "name": "Carbon Black, Inc.",
+      "position": "Software Development Engineer in Test",
+      "startDate": "2017-01",
+      "endDate": "2017-12",
+      "highlights": [
+        "Built Python API and UI test frameworks for antivirus cloud services; mentored QA engineers across Scrum teams."
+      ],
+      "location": "Remote"
+    },
+    {
+      "name": "Rackspace",
+      "position": "Software Developer II",
+      "startDate": "2016-01",
+      "endDate": "2017-01",
+      "highlights": [
+        "Architected and developed a tested Python 3 REST API using Flask and SQLAlchemy to replace a Rails 2.0 service that was out of PCI compliance."
+      ],
+      "location": "San Antonio, TX"
+    },
+    {
+      "name": "Rackspace",
+      "position": "Software Development Engineer in Test II",
+      "startDate": "2014-11",
+      "endDate": "2016-01",
+      "highlights": [
+        "Led QA automation and mentored engineers; parallelized Selenium end-to-end tests in Jenkins, cutting runs from 2 hours to 30 minutes."
+      ],
+      "location": "San Antonio, TX"
+    },
+    {
+      "name": "Westpoint Underwriters",
+      "position": "Quality Assurance Engineer",
+      "startDate": "2010-10",
+      "endDate": "2014-11",
+      "highlights": [
+        "Built the QA Automation department from scratch, introduced Kanban, and supervised 2 Software Development Engineers in Test.",
+        "Cut regression testing from 1 week to 1 hour with Ruby, WATIR, and Cucumber automation for insurance and underwriting portals."
+      ],
+      "location": "Pinellas Park, FL"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Webster University",
+      "area": "Business Administration",
+      "studyType": "Master of Business Administration",
+      "startDate": "2016",
+      "endDate": "2019"
+    },
+    {
+      "institution": "DeVry University",
+      "area": "Computer Information Systems",
+      "studyType": "Bachelor of Science",
+      "startDate": "2002",
+      "endDate": "2006"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Google People Management Essentials",
+      "issuer": "Google / Coursera",
+      "date": "2025-12"
+    }
+  ],
+  "skills": [
+    {
+      "name": "People Management",
+      "keywords": [
+        "Performance Management",
+        "Career Development",
+        "Onboarding",
+        "Coaching & Mentoring",
+        "Contractor Management",
+        "Distributed Team Leadership"
+      ]
+    },
+    {
+      "name": "Engineering Leadership",
+      "keywords": [
+        "Roadmap Planning",
+        "Technical Strategy",
+        "Agile Delivery (Scrum, Kanban)",
+        "Stakeholder Management",
+        "CI/CD Strategy",
+        "Organizational Change Management",
+        "Incident Management"
+      ]
+    },
+    {
+      "name": "Backend & API Development",
+      "keywords": [
+        "Node.js",
+        "TypeScript",
+        "Python",
+        "GraphQL",
+        "REST API Design",
+        "System Design",
+        "MCP Server Development"
+      ]
+    },
+    {
+      "name": "Quality Engineering",
+      "keywords": [
+        "Test Automation Strategy",
+        "Playwright",
+        "Cypress",
+        "pytest"
+      ]
+    },
+    {
+      "name": "CI/CD & Infrastructure",
+      "keywords": [
+        "GitHub Actions",
+        "Jenkins",
+        "Docker",
+        "Terraform",
+        "AWS",
+        "GCP",
+        "AWS Lambda"
+      ]
+    }
+  ],
+  "projects": [],
+  "meta": {
+    "canonical": "https://matta.dev/cv",
+    "version": "1.3.5",
+    "lastModified": "2026-10-25"
+  }
+}
