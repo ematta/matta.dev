@@ -9,6 +9,7 @@
     "lint": "biome check",
     "format": "biome format --write",
     "validate": "resume validate -r src/data/resume.json",
+    "resume:generate": "node scripts/generate-resume.mjs",
     "test": "vitest",
     "test:run": "vitest run",
     "markdown-to-pdf": "node scripts/markdown-to-pdf.mjs",
