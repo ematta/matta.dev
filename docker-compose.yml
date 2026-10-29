@@ -1,0 +1,23 @@
+services:
+  proxy:
+    image: nginx:alpine
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+      - signaling
+  web:
+    build:
+      context: .
+      target: runner
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://matta.dev}
+    environment:
+      INTERVIEWS_USERNAME: ${INTERVIEWS_USERNAME:?Set INTERVIEWS_USERNAME in .env}
+      INTERVIEWS_PASSWORD: ${INTERVIEWS_PASSWORD:?Set INTERVIEWS_PASSWORD in .env}
+  signaling:
+    build:
+      context: .
+      target: signaling
