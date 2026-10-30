@@ -6,7 +6,7 @@
     "email": "enrique.j.matta@gmail.com",
     "phone": "+1 210-570-6667",
     "url": "https://matta.dev",
-    "summary": "Engineering manager with 15+ years in software and experience leading distributed teams of up to 10 engineers. Develops engineers through coaching and career planning, partners with product on delivery, and brings production software and cloud infrastructure expertise. Raised on-time delivery from 40% to 85% and cut infrastructure costs by 50% ($100,000+ annually). Holds an MBA.",
+    "summary": "Engineering manager with 15+ years in software and experience directly managing up to 10 distributed engineers. Hands-on player-coach with React, Next.js, Python, and cloud experience. Increased sprint-point completion from 40% to 85% in three months and reduced tracing costs by an estimated $100,000+ annually. MBA.",
     "location": {
       "city": "San Antonio",
       "countryCode": "US",
@@ -31,17 +31,16 @@
       "position": "Manager, Software Development",
       "startDate": "2024-04",
       "highlights": [
-        "Lead up to 10 distributed engineers across senior and mid-level roles as a player-coach, implementing React/Next.js features and contributing to the Python backend and code reviews across contributor upload, submission, and review workflows.",
-        "Guide delivery for event-driven contributor applications that ingest millions of image and video assets daily, enriching metadata and validating submissions across upload, submission, and review workflows.",
-        "Replaced Kanban with Scrum and two-week sprints, moving feature delivery from uncertain timelines to a predictable sprint cadence.",
-        "Partner with product and cross-functional stakeholders on strategy and weekly roadmap planning; raised on-time delivery from 40% to 85% and cut median feature lead time by approximately 2 days.",
-        "Cut infrastructure costs by 50% ($100,000+ annually) by retiring unused projects and migrating workloads to AWS Lambda.",
-        "Helped 2 of 3 underperforming engineers improve performance through coaching; brought new employees and contractors to productivity in 45 days.",
-        "Unified Contributor and Review Apps into one team through two restructurings; cross-trained 6 engineers and documented 43 critical systems to reduce reliance on individuals.",
+        "Directly managed up to 10 distributed engineers; hired and promoted engineers, conducted performance reviews, and managed compensation and career development.",
+        "Coached a manual QA engineer to contribute to test-framework code within six months, supporting their development into a software developer in test.",
+        "Partnered with product on roadmap planning and introduced two-week Scrum sprints, increasing completed sprint points from 40% to 85% of commitments over six sprints.",
+        "Reduced tracing costs by 50%, generating $100,000+ in estimated annual savings by reducing chatty logs sent to New Relic; also retired unused services and migrated workloads to AWS Lambda.",
+        "Led delivery of event-driven contributor applications that ingest millions of image and video assets daily, supporting upload, metadata enrichment, submission, and review.",
+        "Built React/Next.js features and contributed to the Python backend as a player-coach; guided facial detection and Release Form Similarity and supported migration of contributor APIs from REST to GraphQL.",
+        "Built a Streamlit dashboard using Snowflake to monitor incoming content volumes and sources; wrote the initial scaffolding for an MCP server connecting internal AI tools to contributor workflows.",
+        "Unified Contributor and Review Apps through two restructurings, cross-training 6 engineers and documenting 43 critical systems to reduce reliance on individuals.",
         "Enabled multiple daily production releases through automated testing and a 15-minute CI pipeline SLA; established an on-call rotation and shared service ownership.",
-        "Delivered client-side facial detection and Release Form Similarity to improve submission quality; migrated core contributor APIs from REST to GraphQL.",
-        "Architected and delivered a Model Context Protocol (MCP) server connecting internal AI tools to contributor upload and submission workflows.",
-        "Implemented OpenAI Codex for faster coding and code reviews, and teach team members AI-assisted development practices including agentic coding."
+        "Introduced OpenAI Codex and coached engineers on AI-assisted development, using testing and code review to verify output."
       ],
       "location": "Remote"
     },
@@ -218,7 +217,7 @@
   "projects": [],
   "meta": {
     "canonical": "https://matta.dev/cv",
-    "version": "1.3.6",
-    "lastModified": "2026-10-29"
+    "version": "1.4.0",
+    "lastModified": "2026-10-30"
   }
 }

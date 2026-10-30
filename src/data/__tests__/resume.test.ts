@@ -112,27 +112,36 @@ describe("merged resume content", () => {
     expect(resume.projects ?? []).toHaveLength(0);
   });
 
-  it("makes employee and contractor management scope explicit", () => {
+  it("states direct management and people-development responsibilities", () => {
     const manager = resume.work?.find(
       (entry) =>
         entry.name === "Shutterstock" &&
         entry.position === "Manager, Software Development",
     );
 
-    expect(manager?.highlights?.join(" ")).toMatch(
-      /4 (?:employees|FTEs).*6 contractors/,
-    );
+    const highlights = manager?.highlights?.join(" ") ?? "";
+    expect(highlights).toMatch(/directly managed up to 10/i);
+    expect(highlights).toMatch(/hir(?:ed|ing)/i);
+    expect(highlights).toMatch(/performance reviews/i);
+    expect(highlights).toMatch(/promot(?:ed|ions)/i);
+    expect(highlights).toMatch(/compensation/i);
   });
 
-  it("preserves coaching outcomes alongside delivery and financial results", () => {
+  it("describes the verified delivery, savings, and coaching outcomes", () => {
     const manager = resume.work?.find(
       (entry) =>
         entry.name === "Shutterstock" &&
         entry.position === "Manager, Software Development",
     );
 
-    expect(manager?.highlights?.join(" ")).toMatch(
-      /2 of 3 underperforming engineers/,
-    );
+    const highlights = manager?.highlights?.join(" ") ?? "";
+    expect(highlights).toMatch(/sprint points/i);
+    expect(highlights).toContain("40% to 85%");
+    expect(highlights).toMatch(/six (?:two-week )?sprints/i);
+    expect(highlights).toMatch(/tracing/i);
+    expect(highlights).toMatch(/\$100,000\+.*estimated annual/i);
+    expect(highlights).toMatch(/manual QA engineer/i);
+    expect(highlights).toMatch(/test.framework/i);
+    expect(highlights).toMatch(/six months/i);
   });
 });
