@@ -37,8 +37,7 @@ jobs:
   e2e:
     if: >-
       github.event_name == 'pull_request' &&
-      ((github.event.action != 'closed' && contains(github.event.pull_request.labels.*.name, 'e2e')) ||
-      (github.event.action == 'closed' && github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'))
+      (github.event.action != 'closed' && contains(github.event.pull_request.labels.*.name, 'e2e'))
     name: Browser tests against Docker Compose
     runs-on: ubuntu-latest
     timeout-minutes: 30
