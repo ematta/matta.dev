@@ -7,6 +7,8 @@ export default defineConfig({
 	timeout: 45_000,
 	expect: { timeout: 10_000 },
 	fullyParallel: true,
+	forbidOnly: !!process.env.CI,
+	workers: process.env.CI ? 2 : undefined,
 	reporter: "list",
 	use: {
 		...devices["Desktop Chrome"],
