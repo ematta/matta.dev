@@ -8,7 +8,7 @@ const initThemeSelect = () => {
     }
 
     const current =
-        document.documentElement.getAttribute("data-theme") || "terminal";
+        document.documentElement.getAttribute("data-theme") || "dark";
     themeSelect.value = current;
 
     themeSelect.addEventListener("change", () => {

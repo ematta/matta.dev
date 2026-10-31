@@ -7,9 +7,9 @@ describe("route compatibility", () => {
   it("keeps the static applications available at their public routes", async () => {
     const rewrites = await nextConfig.rewrites!();
     expect(rewrites).toEqual(expect.arrayContaining([
-      expect.objectContaining({ source: "/mindmap", destination: "/mindmap/index.html" }),
       expect.objectContaining({ source: "/mgt6705", destination: "/mgt6705/index.html" }),
     ]));
+    expect(rewrites).not.toEqual(expect.arrayContaining([expect.objectContaining({ source: "/mindmap" })]));
   });
 
   it("protects interview routes without intercepting the other apps", () => {

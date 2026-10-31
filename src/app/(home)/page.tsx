@@ -5,7 +5,7 @@ function Link({ href, children }: { href: string; children: React.ReactNode }) {
 }
 export default function Home() {
   return <>
-    <select id="theme-select" className="theme-select" aria-label="Select theme" defaultValue="terminal"><option value="light">Light</option><option value="dark">Dark</option><option value="papyrus">Papyrus</option><option value="terminal">Terminal</option></select>
+    <select id="theme-select" className="theme-select" aria-label="Select theme" defaultValue="dark"><option value="light">Light</option><option value="dark">Dark</option><option value="papyrus">Papyrus</option><option value="terminal">Terminal</option></select>
     <div className="blob blob-1" /><div className="blob blob-2" /><div className="blob blob-3" /><div className="grid" /><div className="spotlight" id="spotlight" />
     <main className="container"><div className="hero"><div className="monogram"><img src="/startpage/me.jpeg" alt="Portrait of Enrique Matta" /></div><div className="greeting"><p id="headline-text"><span className="name">Enrique Matta</span></p></div></div><div className="divider" />
       <section className="link-section" aria-labelledby="personal-links-title"><h2 className="section-title" id="personal-links-title">Personal Links</h2><nav className="links" aria-label="Personal Links"><Link href={links.CV}>CV</Link><Link href="/startpage/pages.html">Papers</Link><Link href="https://github.com/ematta">GitHub</Link><Link href="https://linkedin.com/in/enriquematta">LinkedIn</Link></nav></section>

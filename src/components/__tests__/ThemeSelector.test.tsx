@@ -24,6 +24,12 @@ beforeEach(() => {
 });
 
 describe("ThemeSelector", () => {
+  it("defaults to dark when no theme is set", () => {
+    document.documentElement.removeAttribute("data-theme");
+    render(<ThemeSelector />);
+    expect((screen.getAllByLabelText("Select theme")[0] as HTMLSelectElement).value).toBe("dark");
+  });
+
   it("renders all four theme options", () => {
     render(<ThemeSelector />);
     for (const label of THEMES) {

@@ -13,8 +13,8 @@ const THEMES = [
 export default function ThemeSelector() {
   const [theme, setTheme] = useState<string>(() =>
     typeof document !== "undefined"
-      ? (document.documentElement.getAttribute("data-theme") ?? "terminal")
-      : "terminal",
+      ? (document.documentElement.getAttribute("data-theme") ?? "dark")
+      : "dark",
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
