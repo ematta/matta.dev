@@ -61,7 +61,7 @@ jobs:
       - name: Start production stack
         run: docker compose up --build --detach
       - name: Wait for site
-        run: curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://localhost:8080/ --output /dev/null
+        run: curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --retry-max-time 60 --max-time 5 http://localhost:8080/ --output /dev/null
       - name: Run browser tests
         run: npm run test:e2e
       - name: Show container logs on failure
