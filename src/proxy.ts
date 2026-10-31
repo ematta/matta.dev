@@ -1,6 +1,5 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { authorizeInterview } from "./lib/interview-auth.mjs";
 
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 10;
@@ -18,26 +17,7 @@ setInterval(() => {
 }, CLEANUP_INTERVAL_MS);
 
 
-
-function isAuthorized(request: NextRequest): boolean {
-  return authorizeInterview(request.headers.get("authorization"), { username: process.env.INTERVIEWS_USERNAME ?? "", password: process.env.INTERVIEWS_PASSWORD ?? "" });
-}
-
-function guardInterviews(request: NextRequest): NextResponse | Response {
-  if (isAuthorized(request)) {
-    return NextResponse.next();
-  }
-  return new Response("Authentication required", {
-    status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Interviews"' },
-  });
-}
-
 export function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname.startsWith("/cv/interviews")) {
-    return guardInterviews(request);
-  }
-
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "anonymous";
@@ -67,5 +47,5 @@ export function _clearStore(): void {
 }
 
 export const config = {
-  matcher: ["/cv/api/resume", "/cv/interviews/:path*"],
+  matcher: ["/cv/api/resume"],
 };

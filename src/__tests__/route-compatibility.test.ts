@@ -12,8 +12,8 @@ describe("route compatibility", () => {
     expect(rewrites).not.toEqual(expect.arrayContaining([expect.objectContaining({ source: "/mindmap" })]));
   });
 
-  it("protects interview routes without intercepting the other apps", () => {
-    expect(unstable_doesMiddlewareMatch({ config, url: "/cv/interviews/example" })).toBe(true);
+  it("does not intercept removed interview routes or other apps", () => {
+    expect(unstable_doesMiddlewareMatch({ config, url: "/cv/interviews/example" })).toBe(false);
     for (const url of ["/", "/cv", "/talk", "/mindmap", "/mgt6705"]) {
       expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
     }

@@ -16,19 +16,19 @@ describe("config.matcher", () => {
     );
   });
 
-  it("matches /interviews", () => {
+  it("does not match /interviews", () => {
     expect(unstable_doesMiddlewareMatch({ config, url: "/cv/interviews" })).toBe(
-      true,
+      false,
     );
   });
 
-  it("matches /interviews subpaths", () => {
+  it("does not match /interviews subpaths", () => {
     expect(
       unstable_doesMiddlewareMatch({
         config,
         url: "/cv/interviews/bankrate-bio",
       }),
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it("does not match /", () => {
@@ -44,8 +44,6 @@ describe("config.matcher", () => {
 
 describe("proxy", () => {
   beforeEach(() => {
-    process.env.INTERVIEWS_USERNAME = "matta";
-    process.env.INTERVIEWS_PASSWORD = "matta";
     _clearStore();
   });
 
@@ -89,46 +87,5 @@ describe("proxy", () => {
     proxy(makeRequest("6.7.8.9"));
     const res = proxy(makeRequest("5.6.7.8"));
     expect(res.status).not.toBe(429);
-  });
-});
-
-describe("basic auth for /cv/interviews", () => {
-  beforeEach(() => { process.env.INTERVIEWS_USERNAME = "matta"; process.env.INTERVIEWS_PASSWORD = "matta"; });
-  function makeInterviewRequest(auth?: string) {
-    const headers: Record<string, string> = {};
-    if (auth) headers.authorization = auth;
-    return new NextRequest("https://example.com/cv/interviews/bankrate-bio", {
-      headers,
-    });
-  }
-
-  it("returns 401 with WWW-Authenticate when no auth header", () => {
-    const res = proxy(makeInterviewRequest());
-    expect(res.status).toBe(401);
-    expect(res.headers.get("WWW-Authenticate")).toBe(
-      'Basic realm="Interviews"',
-    );
-  });
-
-  it("returns 401 for wrong credentials", () => {
-    const res = proxy(makeInterviewRequest(`Basic ${btoa("matta:wrong")}`));
-    expect(res.status).toBe(401);
-  });
-
-  it("returns 401 for malformed auth header", () => {
-    const res = proxy(makeInterviewRequest("Bearer token"));
-    expect(res.status).toBe(401);
-  });
-
-  it("passes through with correct credentials", () => {
-    const res = proxy(makeInterviewRequest(`Basic ${btoa("matta:matta")}`));
-    expect(res.status).not.toBe(401);
-  });
-
-  it("does not rate-limit /interviews requests", () => {
-    for (let i = 0; i < 15; i++) {
-      const res = proxy(makeInterviewRequest(`Basic ${btoa("matta:matta")}`));
-      expect(res.status).not.toBe(429);
-    }
   });
 });
