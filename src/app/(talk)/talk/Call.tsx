@@ -165,7 +165,7 @@ export default function Home() {
   return (
     <div className="app">
       <header className="app__header">
-        <h1 className="app__title">addhwak</h1>
+        <h1 className="app__title">Talk - Video Call</h1>
         <span className="app__status">
           {selfId ? `you: ${selfId}` : "…"} · status: {status}
         </span>
