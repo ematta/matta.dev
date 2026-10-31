@@ -1,6 +1,6 @@
 # matta.dev
 
-The start page, CV, talk, React mindmap, and MGT6705 study guide run together at `/`, `/cv`, `/talk`, `/mindmap`, and `/mgt6705`.
+The home page, papers, CV, talk, and React mindmap run together at `/`, `/papers`, `/cv`, `/talk`, and `/mindmap`.
 
 ## Docker
 

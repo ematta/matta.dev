@@ -2,9 +2,12 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   output: 'standalone',
   serverExternalPackages: ['@react-pdf/renderer'],
-  async rewrites() {
+  async redirects() {
     return [
-      { source: '/mgt6705', destination: '/mgt6705/index.html' },
+      { source: '/startpage', destination: '/', permanent: true },
+      { source: '/startpage/index.html', destination: '/', permanent: true },
+      { source: '/startpage/pages.html', destination: '/papers', permanent: true },
+      { source: '/startpage/papers/:path*', destination: '/papers/:path*', permanent: true },
     ];
   },
 };

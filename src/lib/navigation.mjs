@@ -2,5 +2,4 @@ export const navigationLinks = [
   { label: 'CV', href: '/cv' },
   { label: 'Talk', href: '/talk' },
   { label: 'Mindmap', href: '/mindmap' },
-  { label: 'MGT 6705', href: '/mgt6705' },
 ];
