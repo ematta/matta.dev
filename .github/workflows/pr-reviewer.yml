@@ -1,0 +1,28 @@
+name: PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read        # read the PR diff
+  pull-requests: write  # post the review + summary
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Review diff
+    runs-on: ubuntu-latest
+    if: ${{ github.event.pull_request.draft == false }}  # skip drafts
+    steps:
+      - name: Checkout action
+        uses: actions/checkout@v6
+
+      - name: Run crito
+        uses: nitingupta220/crito@v1
+        with:
+          openrouter_api_key: ${{ secrets.OPENROUTER_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}  # automatic, no setup

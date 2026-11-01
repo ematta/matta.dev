@@ -7,5 +7,6 @@ test('home navigation lists the current applications on the same origin', () => 
     { label: 'CV', href: '/cv' },
     { label: 'Talk', href: '/talk' },
     { label: 'Mindmap', href: '/mindmap' },
+    { label: 'Summarizer', href: '/summarizer' },
   ]);
 });
