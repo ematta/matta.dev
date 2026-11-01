@@ -72,6 +72,7 @@ export interface JsonResumeProject {
 
 export interface JsonResume {
   basics: JsonResumeBasics;
+  meta?: { version?: string };
   work?: JsonResumeWork[];
   education?: JsonResumeEducation[];
   certificates?: JsonResumeCertificate[];
