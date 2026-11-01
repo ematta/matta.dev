@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <div className={styles.page}>
-      <SmoothNav sections={sections} />
+      <SmoothNav sections={sections} version={resume.meta?.version} />
       <div className={styles.container}>
         <Hero basics={resume.basics} />
 

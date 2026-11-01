@@ -13,9 +13,10 @@ interface NavSection {
 
 interface SmoothNavProps {
   sections: readonly NavSection[];
+  version?: string;
 }
 
-export default function SmoothNav({ sections }: SmoothNavProps) {
+export default function SmoothNav({ sections, version }: SmoothNavProps) {
   const [active, setActive] = useState(sections[0]?.id ?? "");
   const observerRef = useRef<IntersectionObserver | null>(null);
 
@@ -70,6 +71,7 @@ export default function SmoothNav({ sections }: SmoothNavProps) {
         ))}
       </ul>
       <div className={styles.end}>
+        {version && <span className={styles.version}>v{version}</span>}
         <TextButton />
         <PrintButton />
       </div>

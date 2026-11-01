@@ -1,9 +1,26 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import Home from "../page";
 import { resume } from "@/data/resume";
+import resumeData from "@/data/resume.json";
+import Home from "../page";
 
 const originalProjects = resume.projects;
+
+describe("resume downloads", () => {
+  it("shows the resume version alongside the PDF and TXT download buttons", () => {
+    render(<Home />);
+
+    const version = screen.getByText(`v${resumeData.meta.version}`);
+    const downloadControls = version.parentElement;
+    if (!downloadControls) throw new Error("Download controls are missing");
+    expect(
+      within(downloadControls).getByRole("button", { name: "Download resume PDF" }),
+    ).toBeTruthy();
+    expect(
+      within(downloadControls).getByRole("button", { name: "Download resume as text" }),
+    ).toBeTruthy();
+  });
+});
 
 beforeAll(() => {
   class MockObserver {
