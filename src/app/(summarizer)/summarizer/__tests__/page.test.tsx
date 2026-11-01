@@ -1,4 +1,5 @@
 import {
+	act,
 	cleanup,
 	fireEvent,
 	render,
@@ -66,6 +67,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	cleanup();
+	vi.useRealTimers();
 	localStorage.clear();
 	sessionStorage.clear();
 	vi.unstubAllGlobals();
@@ -100,6 +102,67 @@ function readBlob(blob: Blob): Promise<string> {
 }
 
 describe("summarizer page", () => {
+	it("times out a stalled model catalog and lets the user retry", async () => {
+		vi.useFakeTimers();
+		let signal: AbortSignal | null | undefined;
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockImplementationOnce(
+					(_input: RequestInfo | URL, init?: RequestInit) =>
+						new Promise((_resolve, reject) => {
+							signal = init?.signal;
+							signal?.addEventListener("abort", () =>
+								reject(new DOMException("Aborted", "AbortError")),
+							);
+						}),
+				)
+				.mockResolvedValueOnce(
+					new Response(JSON.stringify(models), { status: 200 }),
+				),
+		);
+		render(<Summarizer />);
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(60_000);
+		});
+		expect(signal?.aborted).toBe(true);
+		expect(screen.getByRole("alert").textContent).toMatch(/timed out/i);
+		await act(async () => {
+			fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+		});
+		expect(screen.getByText("Example Text")).toBeTruthy();
+	});
+
+	it("times out a stalled summary, retaining notes and the previous result", async () => {
+		await fillRequest();
+		fireEvent.click(screen.getByRole("button", { name: /summarize/i }));
+		await screen.findByRole("heading", { name: "Meeting" });
+		vi.useFakeTimers();
+		let signal: AbortSignal | null | undefined;
+		generation.mockImplementationOnce(
+			(_input, init) =>
+				new Promise((_resolve, reject) => {
+					signal = init?.signal;
+					signal?.addEventListener("abort", () =>
+						reject(new DOMException("Aborted", "AbortError")),
+					);
+				}),
+		);
+		fireEvent.click(screen.getByRole("button", { name: /summarize/i }));
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(60_000);
+		});
+		expect(signal?.aborted).toBe(true);
+		expect(screen.getByRole("alert").textContent).toMatch(/timed out/i);
+		expect(screen.getByRole("button", { name: /summarize/i })).toBeTruthy();
+		expect(screen.getByRole("heading", { name: "Meeting" })).toBeTruthy();
+		expect(
+			(screen.getByLabelText(/raw notes/i) as HTMLTextAreaElement).value,
+		).toBe("Alex follow up");
+		expect(generation).toHaveBeenCalledTimes(2);
+	});
+
 	it("offers text models without selecting one or making a generation request", async () => {
 		await ready();
 		expect(screen.queryByText("Example Image")).toBeNull();
