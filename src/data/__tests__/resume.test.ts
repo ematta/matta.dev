@@ -56,6 +56,21 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Westpoint's team leadership and quality tooling concisely", () => {
+    const highlights = resume.work?.find(
+      (entry) => entry.name === "Westpoint Underwriters" && entry.position === "Quality Assurance Engineer",
+    )?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /department/i, /supervised 2/i, /Kanban/i, /1 week to 1 hour/i,
+      /manual QA/i, /insurance policies/i, /load test/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
   it("presents Rackspace test engineering leadership and performance testing concisely", () => {
     const highlights = resume.work?.find(
       (entry) => entry.name === "Rackspace" && entry.position === "Software Development Engineer in Test II",

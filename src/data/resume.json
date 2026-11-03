@@ -138,7 +138,9 @@
       "endDate": "2014-11",
       "highlights": [
         "Built the QA Automation department from scratch, introduced Kanban, and supervised 2 Software Development Engineers in Test.",
-        "Cut regression testing from 1 week to 1 hour with Ruby, WATIR, and Cucumber automation for insurance and underwriting portals."
+        "Cut regression testing from 1 week to 1 hour by building automated tests for insurance and underwriting portals.",
+        "Enabled manual QA engineers to validate insurance policies by building a self-service tool for running test scripts.",
+        "Developed quality tools for data and document comparisons, static analysis, and load testing with visual performance reports."
       ],
       "location": "Pinellas Park, FL"
     }
