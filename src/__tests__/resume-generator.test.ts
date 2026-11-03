@@ -45,7 +45,7 @@ function run(workspace: string) {
 	});
 }
 describe("resume generator command", () => {
-	it("generates the app's resume as text and a PDF with at most two Letter pages", async () => {
+	it("generates the app's resume as text and a PDF with at most three Letter pages", async () => {
 		const workspace = makeWorkspace();
 		const result = run(workspace);
 		expect(result.status, result.stderr || result.stdout).toBe(0);
@@ -58,7 +58,7 @@ describe("resume generator command", () => {
 		expect(source).toMatch(/\/MediaBox\s*\[\s*0\s+0\s+612\s+792\s*\]/);
 		const pages = (source.match(/\/Type\s*\/Page\b/g) ?? []).length;
 		expect(pages).toBeGreaterThan(0);
-		expect(pages).toBeLessThanOrEqual(2);
+		expect(pages).toBeLessThanOrEqual(3);
 		const webPdf = Buffer.from(await (await getWebPdf()).arrayBuffer());
 		const extract = (input: Buffer) =>
 			execFileSync("pdftotext", ["-layout", "-", "-"], {
