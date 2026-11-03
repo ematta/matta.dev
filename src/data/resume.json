@@ -76,8 +76,11 @@
       "startDate": "2020-09",
       "endDate": "2021-11",
       "highlights": [
-        "Established on-call rotations with Datadog and PagerDuty, standardized root cause analysis, and coached engineers on testing practices.",
-        "Built Playwright and Detox end-to-end frameworks for web and React Native applications, covering Android and iOS."
+        "Fostered a quality-centric culture by coaching developers and teaching modern testing, QAOps, and DevTestOps practices.",
+        "Introduced bug bashes for two major platform releases and strengthened release quality through automated testing and CI reporting.",
+        "Established an on-call rotation with Datadog and PagerDuty and standardized root cause analysis for post-mortems.",
+        "Built web, mobile, and integration test frameworks and incorporated them into CI, reducing failure rates by 15%.",
+        "Enabled cost-effective integration testing through seeded, ephemeral local environments."
       ],
       "location": "Remote"
     },
@@ -199,6 +202,8 @@
       "keywords": [
         "Test Automation Strategy",
         "Playwright",
+        "Detox",
+        "Node TAP",
         "Cypress",
         "pytest"
       ]
@@ -207,8 +212,10 @@
       "name": "CI/CD & Infrastructure",
       "keywords": [
         "GitHub Actions",
+        "CircleCI",
         "Jenkins",
         "Docker",
+        "Datadog",
         "Terraform",
         "AWS",
         "GCP",

@@ -56,6 +56,18 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Knock's quality leadership and measurable impact concisely", () => {
+    const highlights = resume.work?.find((entry) => entry.name === "Knock")?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /coach/i, /quality/i, /bug bash/i, /two major.*releases/i,
+      /on-call/i, /root cause analysis/i, /15%/i, /integration/i, /mobile/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
   it("identifies hands-on frontend and backend experience in the relevant roles", () => {
     const manager = resume.work?.find(
       (entry) =>
