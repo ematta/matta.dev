@@ -102,7 +102,8 @@
       "startDate": "2017-01",
       "endDate": "2017-12",
       "highlights": [
-        "Built Python API and UI test frameworks for antivirus cloud services; mentored QA engineers across Scrum teams."
+        "Mentored QA engineers across distributed Scrum teams, helping them support product owners and developers in using testing tools effectively.",
+        "Built and documented Python API and UI test frameworks for antivirus cloud services and the customer portal, integrating automated execution and reporting with Jenkins."
       ],
       "location": "Remote"
     },

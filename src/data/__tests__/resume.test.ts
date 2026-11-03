@@ -56,6 +56,19 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Carbon Black's mentoring and test framework contributions concisely", () => {
+    const highlights = resume.work?.find((entry) => entry.name === "Carbon Black, Inc.")?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /mentor/i, /scrum/i, /product owners/i, /developers/i,
+      /API/i, /customer portal/i, /Jenkins/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
   it("presents Elastic's quality leadership and testing contributions concisely", () => {
     const highlights = resume.work?.find((entry) => entry.name === "Elastic")?.highlights ?? [];
     const text = highlights.join(" ");
