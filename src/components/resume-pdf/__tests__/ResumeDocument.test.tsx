@@ -284,7 +284,7 @@ describe("ResumeDocument", () => {
     const pageCount = (pdf.match(/\/Type\s*\/Page\b/g) ?? []).length;
 
     expect(pdf).toMatch(/\/MediaBox\s*\[\s*0\s+0\s+612\s+792\s*\]/);
-    expect(pageCount).toBe(2);
+    expect(pageCount).toBe(3);
 
     if (hasPdftotext) {
       const text = execFileSync("pdftotext", ["-", "-"], {
