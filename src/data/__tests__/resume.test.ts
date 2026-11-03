@@ -56,6 +56,89 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Westpoint's team leadership and quality tooling concisely", () => {
+    const highlights = resume.work?.find(
+      (entry) => entry.name === "Westpoint Underwriters" && entry.position === "Quality Assurance Engineer",
+    )?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /department/i, /supervised 2/i, /Kanban/i, /1 week to 1 hour/i,
+      /manual QA/i, /insurance policies/i, /load test/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
+  it("presents Rackspace test engineering leadership and performance testing concisely", () => {
+    const highlights = resume.work?.find(
+      (entry) => entry.name === "Rackspace" && entry.position === "Software Development Engineer in Test II",
+    )?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /mentor/i, /cross-team/i, /automation/i, /sales and contract/i,
+      /load test/i, /Gatling/i, /2 hours to 30 minutes/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
+  it("presents Rackspace software development leadership and delivery concisely", () => {
+    const highlights = resume.work?.find(
+      (entry) => entry.name === "Rackspace" && entry.position === "Software Developer II",
+    )?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /led/i, /ExtJS/i, /Python/i, /test/i, /static/i, /PCI/i,
+      /Flask/i, /SQLAlchemy/i, /cross-functional/i, /agile/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
+  it("presents Carbon Black's mentoring and test framework contributions concisely", () => {
+    const highlights = resume.work?.find((entry) => entry.name === "Carbon Black, Inc.")?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /mentor/i, /scrum/i, /product owners/i, /developers/i,
+      /API/i, /customer portal/i, /Jenkins/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
+  it("presents Elastic's quality leadership and testing contributions concisely", () => {
+    const highlights = resume.work?.find((entry) => entry.name === "Elastic")?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /quality/i, /cross-functional/i, /pull requests/i, /billing/i,
+      /microservices/i, /Jenkins/i, /Recurly/i, /Heroku/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
+  it("presents Knock's quality leadership and measurable impact concisely", () => {
+    const highlights = resume.work?.find((entry) => entry.name === "Knock")?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /coach/i, /quality/i, /bug bash/i, /two major.*releases/i,
+      /on-call/i, /root cause analysis/i, /15%/i, /integration/i, /mobile/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
   it("identifies hands-on frontend and backend experience in the relevant roles", () => {
     const manager = resume.work?.find(
       (entry) =>
