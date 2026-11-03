@@ -113,7 +113,9 @@
       "startDate": "2016-01",
       "endDate": "2017-01",
       "highlights": [
-        "Developed ExtJS frontend and Python backend changes; built a tested Python 3 REST API with Flask and SQLAlchemy to replace a Rails 2.0 service out of PCI compliance."
+        "Led development of a legacy Python and ExtJS application, introducing unit tests and static code analysis to strengthen code quality.",
+        "Architected and built a tested Python 3 REST API with Flask and SQLAlchemy to replace a Rails 2.0 service that was out of PCI compliance.",
+        "Collaborated with cross-functional teams to deliver software against client requirements, timelines, and budgets; implemented agile practices to support continuous improvement."
       ],
       "location": "San Antonio, TX"
     },

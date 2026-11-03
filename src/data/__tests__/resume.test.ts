@@ -56,6 +56,21 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Rackspace software development leadership and delivery concisely", () => {
+    const highlights = resume.work?.find(
+      (entry) => entry.name === "Rackspace" && entry.position === "Software Developer II",
+    )?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /led/i, /ExtJS/i, /Python/i, /test/i, /static/i, /PCI/i,
+      /Flask/i, /SQLAlchemy/i, /cross-functional/i, /agile/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
   it("presents Carbon Black's mentoring and test framework contributions concisely", () => {
     const highlights = resume.work?.find((entry) => entry.name === "Carbon Black, Inc.")?.highlights ?? [];
     const text = highlights.join(" ");
