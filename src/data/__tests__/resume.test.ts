@@ -56,6 +56,19 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Elastic's quality leadership and testing contributions concisely", () => {
+    const highlights = resume.work?.find((entry) => entry.name === "Elastic")?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /quality/i, /cross-functional/i, /pull requests/i, /billing/i,
+      /microservices/i, /Jenkins/i, /Recurly/i, /Heroku/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
   it("presents Knock's quality leadership and measurable impact concisely", () => {
     const highlights = resume.work?.find((entry) => entry.name === "Knock")?.highlights ?? [];
     const text = highlights.join(" ");

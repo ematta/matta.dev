@@ -90,7 +90,9 @@
       "startDate": "2017-12",
       "endDate": "2020-05",
       "highlights": [
-        "Delivered Node.js, Python, and Scala test frameworks for billing microservices on AWS and GCP, integrated with Jenkins and Elasticsearch/Kibana."
+        "Fostered a quality-driven culture across distributed, cross-functional teams, encouraging QA engineers to contribute to GitHub pull requests and shared test frameworks.",
+        "Built and documented web and API test frameworks in Node.js, Python, and Scala for billing and microservices on AWS and GCP, integrating automated execution and reporting with Jenkins and Elasticsearch/Kibana.",
+        "Established QA environment integrations with Recurly, Heroku, and internal services using Ansible and Terraform to support end-to-end testing."
       ],
       "location": "Remote"
     },
