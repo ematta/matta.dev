@@ -56,6 +56,21 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("presents Rackspace test engineering leadership and performance testing concisely", () => {
+    const highlights = resume.work?.find(
+      (entry) => entry.name === "Rackspace" && entry.position === "Software Development Engineer in Test II",
+    )?.highlights ?? [];
+    const text = highlights.join(" ");
+
+    expect(highlights.length).toBeLessThanOrEqual(5);
+    for (const fact of [
+      /mentor/i, /cross-team/i, /automation/i, /sales and contract/i,
+      /load test/i, /Gatling/i, /2 hours to 30 minutes/i,
+    ]) {
+      expect(text).toMatch(fact);
+    }
+  });
+
   it("presents Rackspace software development leadership and delivery concisely", () => {
     const highlights = resume.work?.find(
       (entry) => entry.name === "Rackspace" && entry.position === "Software Developer II",

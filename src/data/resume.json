@@ -125,7 +125,9 @@
       "startDate": "2014-11",
       "endDate": "2016-01",
       "highlights": [
-        "Led QA automation and mentored engineers; parallelized Selenium end-to-end tests in Jenkins, cutting runs from 2 hours to 30 minutes."
+        "Led and mentored QA engineers in improving automation tools, contributing to test frameworks and production code issues, and strengthening cross-team communication.",
+        "Built and documented automated UI tests for the Sales and Contract portal; parallelized Selenium tests in Jenkins, cutting runs from 2 hours to 30 minutes.",
+        "Developed a Gatling load test framework for portal UI and APIs, reporting performance findings through visualizations."
       ],
       "location": "San Antonio, TX"
     },
