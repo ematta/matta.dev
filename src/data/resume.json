@@ -40,7 +40,9 @@
         "Built a Streamlit dashboard using Snowflake to monitor incoming content volumes and sources; wrote the initial scaffolding for an MCP server connecting internal AI tools to contributor workflows.",
         "Unified Contributor and Review Apps through two restructurings, cross-training 6 engineers and documenting 43 critical systems to reduce reliance on individuals.",
         "Enabled multiple daily production releases through automated testing and a 15-minute CI pipeline SLA; established an on-call rotation and shared service ownership.",
-        "Introduced OpenAI Codex and coached engineers on AI-assisted development, using testing and code review to verify output."
+        "Introduced OpenAI Codex and coached engineers on AI-assisted development, using testing and code review to verify output.",
+        "Reduced unnecessary CI work across four repositories by enabling documentation-only changes to satisfy required checks without running full build and deployment pipelines.",
+        "Coordinated a cross-functional, staged upload restriction launch; the team reported 3,240 upload attempts deflected shortly after release."
       ],
       "location": "Remote"
     },
@@ -214,10 +216,21 @@
       ]
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "name": "Review Queue Improvements",
+      "entity": "Shutterstock",
+      "description": "Improved a content review queue across API and UI layers, adding resumable CSV exports after timeouts and media-type filtering."
+    },
+    {
+      "name": "Reviewer Assignment Automation",
+      "entity": "Shutterstock",
+      "description": "Built reusable GitHub Actions automation for reviewer assignment, with team-member lookup, fallback selection, and notifications across repositories."
+    }
+  ],
   "meta": {
     "canonical": "https://matta.dev/cv",
-    "version": "1.4.0",
-    "lastModified": "2026-10-30"
+    "version": "1.5.0",
+    "lastModified": "2026-11-03"
   }
 }

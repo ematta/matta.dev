@@ -98,7 +98,7 @@ describe("merged resume content", () => {
     expect(job?.highlights?.join(" ")).toContain(result);
   });
 
-  it("includes shipped product work in the management role without a separate projects section", () => {
+  it("includes shipped product work in the management role", () => {
     const manager = resume.work?.find(
       (entry) =>
         entry.name === "Shutterstock" &&
@@ -109,7 +109,26 @@ describe("merged resume content", () => {
     expect(highlights).toContain("Release Form Similarity");
     expect(highlights).toContain("GraphQL");
     expect(highlights).toContain("MCP");
-    expect(resume.projects ?? []).toHaveLength(0);
+  });
+
+  it("includes the selected Shutterstock engineering projects", () => {
+    const projects = resume.projects ?? [];
+    const reviewQueue = projects.find((project) => /review queue/i.test(project.name));
+    const reviewerAssignment = projects.find((project) => /reviewer assignment/i.test(project.name));
+
+    expect(reviewQueue?.description).toMatch(/export/i);
+    expect(reviewQueue?.description).toMatch(/filter/i);
+    expect(reviewerAssignment?.description).toMatch(/reviewer/i);
+    expect(reviewerAssignment?.description).toMatch(/reusab/i);
+  });
+
+  it("includes CI improvements and cross-functional upload restriction delivery", () => {
+    const manager = resume.work?.find(
+      (entry) => entry.name === "Shutterstock" && entry.position === "Manager, Software Development",
+    );
+    const highlights = manager?.highlights?.join(" ") ?? "";
+    expect(highlights).toMatch(/documentation.only/i);
+    expect(highlights).toMatch(/upload restriction/i);
   });
 
   it("states direct management and people-development responsibilities", () => {
