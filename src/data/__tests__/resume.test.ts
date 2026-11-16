@@ -56,6 +56,17 @@ describe("resume data integrity", () => {
 });
 
 describe("merged resume content", () => {
+  it("includes PostgreSQL and event-driven architecture experience", () => {
+    const skills = (resume.skills ?? []).flatMap((group) => group.keywords ?? []);
+    const manager = resume.work?.find(
+      (entry) => entry.name === "Shutterstock" && entry.position === "Manager, Software Development",
+    );
+    const highlights = manager?.highlights?.join(" ") ?? "";
+
+    expect(skills).toContain("PostgreSQL");
+    expect(highlights).toMatch(/event.driven/i);
+  });
+
   it("presents Westpoint's team leadership and quality tooling concisely", () => {
     const highlights = resume.work?.find(
       (entry) => entry.name === "Westpoint Underwriters" && entry.position === "Quality Assurance Engineer",

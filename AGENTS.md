@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## CV version verification
+
+Before completing any task, verify that the version displayed on `/cv` matches `meta.version` in `src/data/resume.json`. Run `pnpm test:run 'src/app/(resume)/cv/__tests__/page.test.tsx'` and resolve any mismatch.

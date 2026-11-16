@@ -35,7 +35,7 @@
         "Coached a manual QA engineer to contribute to test-framework code within six months, supporting their development into a software developer in test.",
         "Partnered with product on roadmap planning and introduced two-week Scrum sprints, increasing completed sprint points from 40% to 85% of commitments over six sprints.",
         "Reduced tracing costs by 50%, generating $100,000+ in estimated annual savings by reducing chatty logs sent to New Relic; also retired unused services and migrated workloads to AWS Lambda.",
-        "Led delivery of event-driven contributor applications that ingest millions of image and video assets daily, supporting upload, metadata enrichment, submission, and review.",
+        "Led delivery of contributor applications using event-driven architecture to ingest millions of image and video assets daily, supporting upload, metadata enrichment, submission, and review.",
         "Built React/Next.js features and contributed to the Python backend as a player-coach; guided facial detection and Release Form Similarity and supported migration of contributor APIs from REST to GraphQL.",
         "Built a Streamlit dashboard using Snowflake to monitor incoming content volumes and sources; wrote the initial scaffolding for an MCP server connecting internal AI tools to contributor workflows.",
         "Unified Contributor and Review Apps through two restructurings, cross-training 6 engineers and documenting 43 critical systems to reduce reliance on individuals.",
@@ -202,6 +202,7 @@
         "Python",
         "GraphQL",
         "REST API Design",
+        "PostgreSQL",
         "System Design",
         "MCP Server Development"
       ]
@@ -246,7 +247,7 @@
   ],
   "meta": {
     "canonical": "https://matta.dev/cv",
-    "version": "1.5.0",
-    "lastModified": "2026-11-03"
+    "version": "1.5.1",
+    "lastModified": "2026-11-16"
   }
 }
