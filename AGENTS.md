@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Project standards
+
+Read and follow [All ARDs](docs/ard) for the application architecture, tools, and development practices.
+
 ## CV version verification
 
 Before completing any task, verify that the version displayed on `/cv` matches `meta.version` in `src/data/resume.json`. Run `pnpm test:run 'src/app/(resume)/cv/__tests__/page.test.tsx'` and resolve any mismatch.

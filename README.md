@@ -1,6 +1,8 @@
 # matta.dev
 
-The home page, papers, CV, talk, and React mindmap run together at `/`, `/papers`, `/cv`, `/talk`, and `/mindmap`.
+The home page, papers, CV, talk, mindmap, and notes summarizer run together at `/`, `/papers`, `/cv`, `/talk`, `/mindmap`, and `/summarizer`. The summarizer uses a user-provided OpenRouter API key.
+
+For the application architecture, tools, and coding and testing standards, see [ARDs](docs/ard).
 
 ## Docker
 
@@ -18,4 +20,4 @@ Install Chromium once with `npx playwright install chromium`, then run `npm run 
 
 To test an already running deployment instead, set `PLAYWRIGHT_BASE_URL` to its origin, for example `PLAYWRIGHT_BASE_URL=http://localhost:8080 npm run test:e2e`. That deployment must route `/talk/ws` to the signaling server. Browsers need a secure context (HTTPS or localhost) for media access. Failures retain Playwright traces in `test-results/`.
 
-GitHub Actions runs the Node and component tests, validates the résumé, and builds the app on every push and pull request. For pull requests with the `e2e` label and after a pull request merges into `main`, it also builds the Docker Compose stack and runs the Chromium suite against it; failed browser traces are available as workflow artifacts.
+GitHub Actions runs the Node and component tests, validates the résumé, and builds the app on pushes and pull requests. For open pull requests with the `e2e` label, it also builds the Docker Compose stack and runs the Chromium suite against it; failed browser traces are available as workflow artifacts.
