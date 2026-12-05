@@ -65,6 +65,18 @@ async function join() {
 }
 
 describe("call signaling", () => {
+	it("uses non-submitting buttons for joining and leaving a call", async () => {
+		render(<Call />);
+		const joinButton = screen.getByRole("button", { name: "Join call" });
+		expect(joinButton.getAttribute("type")).toBe("button");
+		await waitFor(() =>
+			expect((joinButton as HTMLButtonElement).disabled).toBe(false),
+		);
+		fireEvent.click(joinButton);
+		const leaveButton = await screen.findByRole("button", { name: "Leave" });
+		expect(leaveButton.getAttribute("type")).toBe("button");
+	});
+
 	it("stays idle when the signaling connection closes after leaving", async () => {
 		await join();
 		fireEvent.click(screen.getByRole("button", { name: "Leave" }));
