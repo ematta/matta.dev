@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/scripts/post-edit-lint.mjs\"",
+            "command": "npm run lint",
             "timeout": 60,
             "statusMessage": "Checking project style"
           }
