@@ -52,6 +52,7 @@ export const config = {
 	matcher: [
 		"/cv/api/resume",
 		"/cv/api/resume/text",
+		"/cv/api/resume/docx",
 		"/(.*\\.pdf)",
 		"/(.*\\.txt)",
 	],
