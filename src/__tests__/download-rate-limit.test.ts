@@ -6,6 +6,7 @@ import { _clearStore, config, proxy } from "@/proxy";
 const downloads = [
 	"/cv/api/resume",
 	"/cv/api/resume/text",
+	"/cv/api/resume/docx",
 	"/papers/TheCollectiveServant.pdf",
 	"/files/example.txt",
 ];
@@ -49,6 +50,17 @@ describe("download rate limiting", () => {
 		expect(response.status).toBe(429);
 		expect(response.headers.get("Retry-After")).toBe("60");
 		expect(await response.text()).toMatch(/too many|try again|wait/i);
+	});
+
+	it("counts DOCX downloads against the same limit as PDF and text", () => {
+		for (let i = 0; i < 5; i++) proxy(request("/cv/api/resume"));
+		for (let i = 0; i < 5; i++) proxy(request("/cv/api/resume/text"));
+		expect(
+			unstable_doesMiddlewareMatch({ config, url: "/cv/api/resume/docx" }),
+		).toBe(true);
+		const response = proxy(request("/cv/api/resume/docx"));
+		expect(response.status).toBe(429);
+		expect(response.headers.get("Retry-After")).toBe("60");
 	});
 
 	it("allows another visitor while the first visitor is limited", () => {
